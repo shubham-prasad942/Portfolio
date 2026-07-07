@@ -40,7 +40,7 @@ const HeroLeft = () => {
       {/* Resume Button */}
       <div>
         <a
-          href="https://share.google/rTdSeYiD2nPdVv4DC"
+          href="https://drive.google.com/file/d/1Rt0jGz-xLwP5SwjFgR9SXHOa8RBrVrYG/view?usp=sharing"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-block px-6 py-2 text-lg font-semibold text-white rounded-full bg-gradient-to-r from-[#8245ec] to-[#a855f7] shadow-lg hover:scale-105 transition"
