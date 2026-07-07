@@ -40,7 +40,7 @@ const HeroLeft = () => {
       {/* Resume Button */}
       <div>
         <a
-          href="/Resume_May_15.pdf"
+          href="https://share.google/rTdSeYiD2nPdVv4DC"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-block px-6 py-2 text-lg font-semibold text-white rounded-full bg-gradient-to-r from-[#8245ec] to-[#a855f7] shadow-lg hover:scale-105 transition"
