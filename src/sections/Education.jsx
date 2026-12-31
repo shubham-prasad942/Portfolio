@@ -1,66 +1,37 @@
 import React from "react";
-import { education } from "../constants/education"; 
+import { education } from "../constants/education";
 import eduCont from "../constants/eduCont";
 
-const Education = () => {
-  return (
-    <section
-      id="education"
-      className="py-24 pb-24 px-[12vw] md:px-[7vw] lg:px-[16vw] font-sans bg-skills-gradient clip-path-custom-3"
-    >
-      {/* Section Title */}
-      <div className="text-center mb-16">
-        <h2 className="text-4xl font-bold text-white">{eduCont.title}</h2>
-        <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>
-        <p className="text-base sm:text-lg md:text-lg text-gray-400 my-4 leading-relaxed">
-         {eduCont.cont}
+const Education = () => (
+  <section id="education" className="section-wrap section-spacing">
+    <div className="reveal grid md:grid-cols-[.8fr_1.2fr] gap-12 md:gap-20">
+      <div>
+        <p className="eyebrow">05 / Learning</p>
+
+        <h2 className="section-title">
+          Where It Began
+        </h2>
+
+        <p className="section-copy mt-6">
+          My academic background and the foundation behind my journey into
+          software development.
         </p>
       </div>
-
-      {/* Education Timeline */}
-      <div className="relative">
-        {/* Vertical line */}
-        <div className="absolute sm:left-1/2 left-0 transform -translate-x-1/2 sm:-translate-x-0 w-1 bg-white h-full"></div>
-        {/* Education Entries */}
-        {education.map((edu, index) => (
-          <div
+      <div className="space-y-4">
+        {education.map((edu, i) => (
+          <article
             key={edu.id}
-            className={`flex flex-col sm:flex-row items-center mb-16 ${
-              index % 2 === 0 ? "sm:justify-start" : "sm:justify-end"
-            }`}
+            className="outline-card p-6 reveal"
+            style={{ transitionDelay: `${i * 100}ms` }}
           >
-
-            {/* Content Section */}
-            <div
-              className={`w-full sm:max-w-md p-4 sm:p-8 rounded-2xl shadow-2xl border border-white bg-gray-900 backdrop-blur-md shadow-[0_0_20px_1px_rgba(130,69,236,0.3)] ${
-                index % 2 === 0 ? "sm:ml-0" : "sm:mr-0"
-              } sm:ml-44 sm:mr-44 ml-8 transform transition-transform duration-300 hover:scale-105`}
-            >
-              {/* Flex container for image and text */}
-              <div className="flex items-center space-x-6">
-                {/* School Logo/Image */}
-
-                {/* Degree, School Name, and Date */}
-                <div className="flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-xl sm:text-xl font-semibold text-white">
-                      {edu.degree}
-                    </h3>
-                    <h4 className="text-md sm:text-sm text-gray-300">
-                      {edu.school}
-                    </h4>
-                  </div>
-                  {/* Date at the bottom */}
-                  <p className="text-sm text-gray-500 mt-2">{edu.date}</p>
-                </div>
-              </div>
-              <p className="mt-4 text-gray-400">{edu.desc}</p>
-            </div>
-          </div>
+            <p className="eyebrow">{edu.date}</p>
+            <h3 className="mt-3 text-xl font-semibold">{edu.degree}</h3>
+            <p className="mt-1 text-sm text-[#7d9aff]">{edu.school}</p>
+            <p className="mt-4 text-sm leading-6 text-[#a4a69d]">{edu.desc}</p>
+          </article>
         ))}
       </div>
-    </section>
-  );
-};
-
+    </div>
+  </section>
+);
 export default Education;

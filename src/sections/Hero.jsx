@@ -1,21 +1,30 @@
 import React from "react";
+import { FiArrowDownRight, FiDownload } from "react-icons/fi";
 import HeroLeft from "../hero/HeroLeft";
 import HeroRight from "../hero/HeroRight";
 
-const Hero = () => {
-  return (
-    <section
-      id="hero"
-      className="px-[7vw] md:px-[7vw] lg:px-[12vw] font-sans py-8"
-    >
-      <div className="flex flex-col-reverse md:flex-row justify-center items-center md:items-start md:gap-12 ">
-        {/* Left Side */}
+const Hero = () => (
+  <section id="home" className="section-wrap">
+    <div className="hero-grid">
+      <div className="reveal">
+        <p className="eyebrow mb-7">Portfolio / 2027</p>
         <HeroLeft />
-        {/* Right side */}
-        <HeroRight />
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#experience" className="lime-button">
+            Explore my work <FiArrowDownRight size={17} />
+          </a>
+          <a
+            href="/Resume_29_December_2026.pdf"
+            download
+            className="resume-button"
+          >
+            Download resume <FiDownload size={16} aria-hidden="true" />
+          </a>
+        </div>
       </div>
-    </section>
-  );
-};
+      <HeroRight />
+    </div>
+  </section>
+);
 
 export default Hero;
