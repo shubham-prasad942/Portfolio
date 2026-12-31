@@ -1,47 +1,46 @@
 import React from "react";
 import skills from "../constants/skills";
-import OrbitImages from "../components/OrbitImages";
 
-const SkillsSec = () => {
-  return (
-    <section
-      id="skills"
-      className="relative py-16 px-[7vw] md:px-[10vw] lg:px-[12vw] font-sans flex flex-col items-center overflow-hidden"
-    >
-      {/* 🔥 Heading */}
-      <h1 className="text-2xl sm:text-3xl font-semibold text-white relative inline-block pb-2">
-        {skills.title}
-        <span className="absolute left-1/2 -translate-x-1/2 bottom-0 w-12 h-[2px] bg-gradient-to-r from-[#8245ec] to-[#a855f7] rounded-full"></span>
-      </h1>
+const techStack = [
+  "React.js",
+  "Next.js",
+  "JavaScript (ES6+)",
+  "TypeScript",
+  "HTML5",
+  "CSS3",
+  "Tailwind CSS",
+  "Redux",
+  "React Query",
+  "REST APIs",
+  "GSAP",
+  "Git & GitHub",
+  "Node.js",
+  "MongoDB",
+];
 
-      <p className="text-base sm:text-lg text-gray-400 mt-4 mb-10 text-center max-w-2xl">
-        {skills.cont}
-      </p>
-
-      <div className="w-full h-[400px] relative overflow-hidden flex items-center">
-        {/* LEFT TEXT */}
-        <div className="z-10">
-          <h1 className="text-4xl sm:text-5xl font-bold text-white">
-            FRONTEND <br /> SKILLS
-          </h1>
-        </div>
-        <div className="absolute right-[-230px] sm:right-[-200px] md:right-[-290px]">
-          <div className="w-[400px] sm:w-[500px] md:w-[600px] aspect-square flex items-center justify-center">
-            <OrbitImages
-              images={skills.images}
-              shape="ellipse"
-              radiusX={450}
-              radiusY={400}
-              duration={20}
-              itemSize={150}
-              responsive
-            />
-          </div>
-        </div>
+const SkillsSec = () => (
+  <section id="skills" className="section-wrap section-spacing">
+    <div className="reveal grid md:grid-cols-[.8fr_1.2fr] gap-12 md:gap-20 items-start">
+      <div>
+        <p className="eyebrow">03 / Toolkit</p>
+        <h2 className="section-title">
+          My tech
+          <br />
+          stack.
+        </h2>
+        <p className="section-copy mt-6">
+          Technologies and tools I use to build modern, responsive, and
+          interactive web applications.
+        </p>
       </div>
-    </section>
-  );
-};
-
+      <div className="flex flex-wrap gap-3 md:pt-12">
+        {techStack.map((name) => (
+          <span key={name} className="skill-chip cursor-pointer">
+            {name}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 export default SkillsSec;
-

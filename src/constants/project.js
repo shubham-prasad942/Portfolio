@@ -18,7 +18,7 @@ const project = {
       githubLink: "https://github.com/shubham-prasad942/Ai-resume-maker",
     },
     {
-      img: "/jobPortal.jpeg",
+      img: "/job_portal_1.png",
       name: "Job Portal",
       desc: "Modern MERN stack job portal featuring JWT authentication, role-based dashboards, job applications, and GSAP-powered animations with Redux state management.",
       techStacks: [
@@ -32,7 +32,7 @@ const project = {
         "JWT",
       ],
       link: "https://job-portal-frontend-red-beta.vercel.app/",
-      githubLink: "hhttps://github.com/shubham-prasad942/job-portal-frontend",
+      githubLink: "https://github.com/shubham-prasad942/job-portal-frontend",
     },
     {
       img: "/hospitalManagement.jpeg",
