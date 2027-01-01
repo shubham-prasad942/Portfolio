@@ -10,7 +10,7 @@ const Navbar = () => {
   };
   return (
     <nav className="site-nav">
-      <div className="section-wrap flex min-h-14 items-center justify-between gap-5">
+      <div className="section-wrap flex min-h-12 items-center justify-between gap-5">
         <button
           onClick={() => go("home")}
           className="text-sm font-semibold tracking-tight text-[#f5f1e9]"
@@ -43,7 +43,7 @@ const Navbar = () => {
         </button>
       </div>
       {isOpen && (
-        <div className="section-wrap flex flex-col gap-5 pb-6 md:hidden">
+        <div className="section-wrap flex flex-col gap-4 pb-4 md:hidden">
           {menuItems.map((item) => (
             <button
               key={item.id}
