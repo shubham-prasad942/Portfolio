@@ -99,34 +99,18 @@ const App = () => {
 
       gsap.fromTo(
         "#skills li",
-        { autoAlpha: 0, y: 18 },
+        { y: 18 },
         {
-          autoAlpha: 1,
           y: 0,
           duration: 0.55,
           stagger: 0.045,
           ease: "power2.out",
+          clearProps: "transform",
           scrollTrigger: { trigger: "#skills ul", start: "top 82%", once: true },
         },
       );
-
     });
-
-    const handleAnchorClick = (event) => {
-      const anchor = event.target.closest?.('a[href^="#"]');
-      if (!anchor || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const id = decodeURIComponent(anchor.getAttribute("href").slice(1));
-      if (!document.getElementById(id)) return;
-      event.preventDefault();
-      window.history.pushState(null, "", `#${id}`);
-      const target = document.getElementById(id);
-      if (reducedMotion) target.scrollIntoView({ behavior: "auto", block: "start" });
-      else gsap.to(window, { duration: 1.05, ease: "power3.inOut", overwrite: "auto", scrollTo: { y: target, offsetY: 72, autoKill: true } });
-    };
-
-    document.addEventListener("click", handleAnchorClick);
     return () => {
-      document.removeEventListener("click", handleAnchorClick);
       ctx.revert();
     };
   }, []);
