@@ -155,7 +155,6 @@ body {
 .hero-index span { color:var(--muted); font-weight:400; }
 @media (max-width: 960px) { .hero-editor-body { min-height:205px; } .hero-skill-stack { gap:5px; } .hero-skill-stack div { padding:8px; font-size:8px; } }
 @media (max-width: 420px) { .hero-visual { padding-inline:8px; } .hero-editor-body { min-height:185px; padding-top:18px; } .hero-code-gutter { width:34px; } .hero-skill-stack { align-self:center; } .hero-skill-stack div { gap:4px; font-size:7px; } }
-}
 .outline-card {
   border: 1.5px solid var(--line);
   background: #fffaf0;
