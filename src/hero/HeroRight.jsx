@@ -12,7 +12,6 @@ const styles = `
   @media (prefers-reduced-motion: reduce) { .bp-layer { transition: none; } }
 `;
 
-// One isometric sheet, with its label on the right
 const Layer = ({ y, label, className = "", fill = PAPER, children }) => (
   <g className={`bp-layer ${className}`}>
     <g transform={`translate(200 ${y}) matrix(.866 .5 -.866 .5 0 0)`}>
@@ -37,7 +36,6 @@ const HeroRight = () => (
     >
       <style>{styles}</style>
 
-      {/* Alignment guides */}
       <path d="M27 120v210m346-210v210M200 220v210" stroke={INK} strokeDasharray="2 6" opacity=".35" />
 
       <Layer y={330} label="DATA" className="bp-base" fill={INK}>

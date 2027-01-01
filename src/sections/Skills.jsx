@@ -7,7 +7,6 @@ const groups = {
   "Data & backend": "#5f8a70",
 };
 
-// [symbol, name, group]
 const elements = [
   ["Re", "React.js", "Frameworks"],
   ["Nx", "Next.js", "Frameworks"],

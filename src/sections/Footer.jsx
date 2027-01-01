@@ -3,7 +3,6 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 const Footer = () => (
   <footer className="section-wrap border-t border-white/10 py-4 flex flex-wrap items-center justify-between gap-5 text-xs text-[#85877f]">
-    <a href="#home" className="font-semibold tracking-tight text-[#f5f1e9]"></a>
     <p>© 2027 Shubham Prasad. Made with intent.</p>
     <div className="flex items-center gap-4">
       <a

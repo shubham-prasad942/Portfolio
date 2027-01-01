@@ -20,7 +20,6 @@ const Work = () => {
         <p className="section-copy">Pick a volume from the shelf to read about the project.</p>
       </div>
 
-      {/* Books stand side by side on desktop and lie flat on mobile */}
       <div className="mt-14 flex flex-col gap-2 border-b-[10px] border-[#28231e] pb-2 md:h-[32rem] md:flex-row md:items-end md:pb-0">
         {items.map((item, index) => {
           const open = index === active;
