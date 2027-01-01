@@ -1,4 +1,6 @@
 import React, { useEffect } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navbar from "./components/Navbar";
 import Skills from "./sections/Skills";
 import Work from "./sections/Work";
@@ -6,6 +8,9 @@ import Education from "./sections/Education";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
 import Hero from "./sections/Hero";
+import PageLoader from "./components/PageLoader";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function Experience() {
   return (
@@ -64,26 +69,71 @@ function Experience() {
 
 const App = () => {
   useEffect(() => {
-    const nodes = document.querySelectorAll(".reveal");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      nodes.forEach((node) => node.classList.add("is-visible"));
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        }),
-      { threshold: 0.12 },
-    );
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ctx = gsap.context(() => {
+      gsap.to(".scroll-progress", {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: { trigger: document.documentElement, start: "top top", end: "bottom bottom", scrub: 0.25 },
+      });
+
+      if (reducedMotion) {
+        gsap.set(".reveal", { clearProps: "all", autoAlpha: 1, y: 0 });
+        return;
+      }
+
+      gsap.utils.toArray(".reveal").forEach((node, index) => {
+        gsap.fromTo(
+          node,
+          { autoAlpha: 0, y: 34 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.8,
+            delay: index === 0 ? 0.08 : 0,
+            ease: "power3.out",
+            scrollTrigger: { trigger: node, start: "top 86%", once: true },
+          },
+        );
+      });
+
+      gsap.fromTo(
+        "#skills li",
+        { autoAlpha: 0, y: 18 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.55,
+          stagger: 0.045,
+          ease: "power2.out",
+          scrollTrigger: { trigger: "#skills ul", start: "top 82%", once: true },
+        },
+      );
+
+    });
+
+    const handleAnchorClick = (event) => {
+      const anchor = event.target.closest?.('a[href^="#"]');
+      if (!anchor || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const id = decodeURIComponent(anchor.getAttribute("href").slice(1));
+      if (!document.getElementById(id)) return;
+      event.preventDefault();
+      window.history.pushState(null, "", `#${id}`);
+      const target = document.getElementById(id);
+      if (reducedMotion) target.scrollIntoView({ behavior: "auto", block: "start" });
+      else gsap.to(window, { duration: 1.05, ease: "power3.inOut", overwrite: "auto", scrollTo: { y: target, offsetY: 72, autoKill: true } });
+    };
+
+    document.addEventListener("click", handleAnchorClick);
+    return () => {
+      document.removeEventListener("click", handleAnchorClick);
+      ctx.revert();
+    };
   }, []);
   return (
     <div className="site-shell relative min-h-screen">
+      <PageLoader />
+      <div className="scroll-progress" aria-hidden="true" />
       <div className="relative">
         <Navbar />
         <main>
